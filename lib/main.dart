@@ -10,28 +10,29 @@ import 'services/reservation_service.dart';
 import 'theme/app_theme.dart';
 
 void main() async {
-  await Hive.initFlutter();
-  await ReservationService.init();
-  await AuthService.init();
-  await FavorisService.init();
-  runApp(const XRentApp());
+
+    await Hive.initFlutter();
+    await ReservationService.init();
+    await AuthService.init();
+    await FavorisService.init();
+    runApp(const XRentApp());
 }
 
 class XRentApp extends StatelessWidget {
-  const XRentApp({super.key});
+    const XRentApp({super.key});
 
-  @override
-  Widget build(BuildContext context) {
+    @override
+    Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'X-Rent',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.theme,
-      initialRoute: AuthService.courant == null ? '/connexion' : '/accueil',
-      routes: {
+        title: 'X-Rent',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.theme,
+        initialRoute: AuthService.courant == null ? '/connexion' : '/accueil',
+        routes: {
         '/connexion': (_) => const ConnexionScreen(),
         '/inscription': (_) => const InscriptionScreen(),
         '/accueil': (_) => const NavigationPrincipale(),
-      },
+        },
     );
-  }
+    }
 }
